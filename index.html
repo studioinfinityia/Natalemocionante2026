@@ -581,7 +581,9 @@ fbq('track','PageView');
     return true;
   }
 
+  var finalizouQuizFired = false;
   function fillFinal(){
+    if(!finalizouQuizFired && window.fbq){ finalizouQuizFired = true; fbq('trackCustom', 'FinalizouQuiz', {content_name: 'Quiz Papai Noel'}); }
     refreshNames();
     $("#sum-nome").textContent = state.nome;
     $("#sum-idade").textContent = state.idade === "1" ? "1 aninho"
@@ -597,7 +599,7 @@ fbq('track','PageView');
     try{ localStorage.setItem("papaiNoelQuiz", JSON.stringify(state)); }catch(e){}
   }
 
-  $("#btn-start").addEventListener("click", function(){ goTo("q1"); });
+  $("#btn-start").addEventListener("click", function(){ if(window.fbq) fbq('trackCustom', 'IniciouQuiz', {content_name: 'Quiz Papai Noel'}); goTo("q1"); });
 
   $$("[data-next]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -617,7 +619,7 @@ fbq('track','PageView');
   });
 
   $("#btn-edit").addEventListener("click", function(){ goTo("q1", true); });
-  $("#btn-pay").addEventListener("click", function(){ if(window.fbq){ fbq('track', 'Lead', {content_name: 'Quiz Papai Noel - clicou pra pagar', value: 24.90, currency: 'BRL'}); fbq('track', 'InitiateCheckout', {content_name: 'Video Papai Noel Personalizado', value: 24.90, currency: 'BRL'}); fbq('trackCustom', 'IniciouCheckout', {content_name: 'Video Papai Noel Personalizado', value: 24.90, currency: 'BRL'}); } });
+  $("#btn-pay").addEventListener("click", function(){ if(window.fbq){ fbq('track', 'Lead', {content_name: 'Quiz Papai Noel - clicou pra pagar', value: 24.90, currency: 'BRL'}); fbq('track', 'InitiateCheckout', {content_name: 'Video Papai Noel Personalizado', value: 24.90, currency: 'BRL'}); } });
 
   document.addEventListener("keydown", function(e){
     if(e.key !== "Enter") return;
