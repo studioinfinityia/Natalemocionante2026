@@ -275,6 +275,9 @@
   #chips-presente{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   #chips-presente .chip{border-radius:18px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;font-size:14px;line-height:1.2;text-align:center}
   #chips-presente .chip .ic{font-size:40px;line-height:1}
+  #chips-feito,#chips-surpresa,#chips-incentivo{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  #chips-feito .chip,#chips-surpresa .chip,#chips-incentivo .chip{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;font-size:13.5px;line-height:1.25;text-align:center;min-height:74px}
+  #chips-feito .chip .ic,#chips-surpresa .chip .ic,#chips-incentivo .chip .ic{font-size:24px;line-height:1}
   .cores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
   .cor{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e5e7eb;cursor:pointer;padding:0}
   .cor.sel{box-shadow:0 0 0 3px #14532d;transform:scale(1.12)}
@@ -717,7 +720,7 @@ fbq('track','PageView');
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip";
       var sp = opt.label.indexOf(" ");
-      if(box.id === "chips-presente" && sp > 0){ b.innerHTML = '<span class="ic">' + opt.label.slice(0,sp) + '</span><span>' + opt.label.slice(sp+1) + '</span>'; }
+      if(sp > 0 && ["chips-presente","chips-surpresa","chips-incentivo"].indexOf(box.id) >= 0){ b.innerHTML = '<span class="ic">' + opt.label.slice(0,sp) + '</span><span>' + opt.label.slice(sp+1) + '</span>'; }
       else b.textContent = opt.label;
       b.setAttribute("aria-pressed","false");
       b.addEventListener("click", function(){
@@ -735,7 +738,10 @@ fbq('track','PageView');
     var picked = [];
     options.forEach(function(opt){
       var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = opt.label;
+      b.type = "button"; b.className = "chip";
+      var sp2 = opt.label.indexOf(" ");
+      if(sp2 > 0){ b.innerHTML = '<span class="ic">' + opt.label.slice(0,sp2) + '</span><span>' + opt.label.slice(sp2+1) + '</span>'; }
+      else b.textContent = opt.label;
       b.setAttribute("aria-pressed","false");
       b.addEventListener("click", function(){
         var idx = picked.indexOf(opt.value);
