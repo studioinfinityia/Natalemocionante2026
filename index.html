@@ -849,10 +849,14 @@ fbq('track','PageView');
 
   $("#btn-start").addEventListener("click", function(){ if(window.fbq) fbq('trackCustom', 'IniciouQuiz', {content_name: 'Quiz Papai Noel'}); goTo("q1"); });
 
+  var perguntaFired = {};
+  var perguntaEvento = {q1:"Pergunta1", q6:"Pergunta2", q2:"Pergunta3", q3:"Pergunta4", q4:"Pergunta5", q5:"Pergunta6"};
   $$("[data-next]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var step = btn.getAttribute("data-next");
       if(!validate(step)) return;
+      var ev = perguntaEvento[step];
+      if(ev && !perguntaFired[ev] && window.fbq){ perguntaFired[ev] = true; fbq('trackCustom', ev, {content_name: 'Quiz Papai Noel'}); }
       var next = order[order.indexOf(step)+1];
       if(next === "final") fillFinal();
       goTo(next);
