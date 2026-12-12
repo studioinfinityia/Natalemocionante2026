@@ -581,7 +581,9 @@ fbq('track','PageView');
     return true;
   }
 
+  var leadFired = false;
   function fillFinal(){
+    if(!leadFired && window.fbq){ leadFired = true; fbq('track', 'Lead', {content_name: 'Quiz Papai Noel concluido', value: 24.90, currency: 'BRL'}); }
     refreshNames();
     $("#sum-nome").textContent = state.nome;
     $("#sum-idade").textContent = state.idade === "1" ? "1 aninho"
@@ -617,6 +619,7 @@ fbq('track','PageView');
   });
 
   $("#btn-edit").addEventListener("click", function(){ goTo("q1", true); });
+  $("#btn-pay").addEventListener("click", function(){ if(window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Video Papai Noel Personalizado', value: 24.90, currency: 'BRL'}); });
 
   document.addEventListener("keydown", function(e){
     if(e.key !== "Enter") return;
