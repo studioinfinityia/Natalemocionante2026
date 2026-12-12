@@ -61,7 +61,10 @@ fbq('track','PageView');
       + "Nome: " + a.nome + "\n"
       + "Idade: " + idade + "\n"
       + "Coisa boa do ano: " + a.feito + "\n"
-      + "Presente desejado: " + a.presente + "\n\n"
+      + "Presente desejado: " + a.presente + "\n"
+      + (a.incentivo ? "Incentivo pro ano que vem: " + a.incentivo + "\n" : "")
+      + (a.surpresa ? "Quem fez a surpresa: " + a.surpresa + "\n" : "")
+      + "\n"
       + "Quero receber o meu vídeo!";
     var btn = document.querySelector('a[href*="wa.me"]');
     if(btn) btn.href = "https://wa.me/5547988538483?text=" + encodeURIComponent(msg);
