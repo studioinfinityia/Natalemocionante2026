@@ -275,6 +275,8 @@
   #chips-presente{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   #chips-presente .chip{border-radius:18px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;font-size:14px;line-height:1.2;text-align:center}
   #chips-presente .chip .ic{font-size:40px;line-height:1}
+  #chips-nome{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #chips-nome .chip{border-radius:14px;padding:10px 4px;font-size:14px;min-height:44px}
   #chips-feito,#chips-surpresa,#chips-incentivo{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
   #chips-feito .chip,#chips-surpresa .chip,#chips-incentivo .chip{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;font-size:13.5px;line-height:1.25;text-align:center;min-height:74px}
   #chips-feito .chip .ic,#chips-surpresa .chip .ic,#chips-incentivo .chip .ic{font-size:24px;line-height:1}
@@ -485,6 +487,8 @@ fbq('track','PageView');
       <input class="field" id="in-nome" type="text" placeholder="Ex.: Maria Clara" autocomplete="off"
              autocapitalize="words" maxlength="40" enterkeyhint="next" aria-label="Nome do seu filho ou da sua filha" />
       <p class="error" id="err-nome">Conta pra gente o nome dele ou dela pra continuar 💛</p>
+      <p class="q-hint" style="margin:12px 0 8px">Ou toca num nome comum:</p>
+      <div class="chips" id="chips-nome" role="group" aria-label="Nomes comuns"></div>
       </div>
       <div class="q-block">
 <div class="q-emoji" aria-hidden="true">🎂</div>
@@ -761,6 +765,9 @@ fbq('track','PageView');
   for(i=1;i<=10;i++) ages.push({label:String(i), value:String(i)});
   ages.push({label:"11+", value:"11 ou mais"});
   buildChips("chips-idade", ages, function(v){ state.idade = v; hideErr("err-idade"); });
+
+  buildChips("chips-nome", ["Miguel","João","Ana","Maria","Clara","Alice","Theo","Davi","Helena"].map(function(n){ return {label:n, value:n}; }),
+    function(v){ if(v){ $("#in-nome").value = v; hideErr("err-nome"); } });
 
   var feitoBox = buildMultiChips("chips-feito", [
     {label:"🏫 Foi bem na escola", value:"foi muito bem na escola"},
