@@ -240,6 +240,22 @@
   .bumps{text-align:center;color:var(--ink-soft);font-size:.9rem;font-weight:600;line-height:1.5;margin:14px 10px 0}
   .bumps b{color:#6d0d15}
 
+  .previas{margin:0 0 18px}
+  .previas-toggle{width:100%;display:block;text-align:center;background:#fff8ea;border:2px dashed var(--gold);
+    border-radius:18px;padding:14px 16px;cursor:pointer;font-family:"Nunito",sans-serif;color:#6d0d15;
+    font-weight:800;font-size:1rem;line-height:1.4;min-height:52px}
+  .previas-toggle span{display:block;font-weight:700;font-size:.92rem;color:var(--ink-soft);margin-top:2px}
+  .previas-toggle .chev{display:inline-block;font-size:1.05rem;color:var(--red);transition:transform .25s}
+  .previas-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .previas-body{margin-top:14px;display:grid;gap:16px}
+  .previas-body[hidden]{display:none}
+  .previas-body figure{margin:0}
+  .previas-body figcaption{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;color:#6d0d15;
+    text-align:center;margin-bottom:8px;font-size:1rem}
+  .previas-body img{width:100%;height:auto;display:block;border-radius:16px;border:1.5px solid #f3e5c8;
+    box-shadow:0 6px 18px rgba(120,85,20,.14);background:#fff}
+  .previas-note{text-align:center;color:var(--ink-soft);font-size:.88rem;font-weight:700;margin:0}
+
   .foot{position:relative;z-index:2;text-align:center;color:rgba(255,243,214,.75);font-size:.85rem;font-weight:600;
         margin-top:20px;line-height:1.55;padding:0 12px}
   .foot b{color:var(--gold-soft)}
@@ -504,6 +520,24 @@ fbq('track','PageView');
         <div class="from">Vídeo do Papai Noel falando o nome do seu filho</div>
         <div class="value"><small>R$</small> 24,90</div>
         <div class="pay">Pix ou cartão de crédito · sem mensalidade</div>
+      </div>
+
+      <div class="previas">
+        <button class="previas-toggle" type="button" id="btn-previas" aria-expanded="false" aria-controls="previas-body">
+          👀 Quer ver como fica?
+          <span>Clica aqui pra ver uma prévia de como fica a cartinha e o certificado de bom comportamento que você vai receber <span class="chev" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="previas-body" id="previas-body" hidden>
+          <figure>
+            <figcaption>💌 Cartinha especial</figcaption>
+            <img id="previa-cartinha" alt="Prévia da cartinha especial do Papai Noel" loading="lazy"/>
+          </figure>
+          <figure>
+            <figcaption>🏅 Certificado de bom comportamento 2026</figcaption>
+            <img id="previa-certificado" alt="Prévia do certificado de bom comportamento 2026" loading="lazy"/>
+          </figure>
+          <p class="previas-note">Prévia ilustrativa ✨ A sua vai com o nome do seu filho / da sua filha.</p>
+        </div>
       </div>
 
       <a class="btn green" id="btn-pay" href="https://pay.kiwify.com.br/ESP8fL2" rel="noopener">
@@ -872,6 +906,30 @@ fbq('track','PageView');
   });
 
   $("#btn-edit").addEventListener("click", function(){ goTo("q1", true); });
+
+  var previasLoaded = false;
+  $("#btn-previas").addEventListener("click", function(){
+    var body = $("#previas-body"), btn = $("#btn-previas");
+    var open = body.hidden;
+    body.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open && !previasLoaded){
+      previasLoaded = true;
+      var apply = function(){
+        if(window.PREVIAS){
+          $("#previa-cartinha").src = window.PREVIAS.cartinha;
+          $("#previa-certificado").src = window.PREVIAS.certificado;
+        }
+      };
+      if(window.PREVIAS){ apply(); }
+      else {
+        var sc = document.createElement("script");
+        sc.src = "previas.js";
+        sc.onload = apply;
+        document.body.appendChild(sc);
+      }
+    }
+  });
   $("#btn-pay").addEventListener("click", function(){ if(window.fbq){ fbq('track', 'Lead', {content_name: 'Quiz Papai Noel - clicou pra pagar', value: 24.90, currency: 'BRL'}); fbq('track', 'InitiateCheckout', {content_name: 'Video Papai Noel Personalizado', value: 24.90, currency: 'BRL'}); } });
 
   document.addEventListener("keydown", function(e){
