@@ -1,15 +1,15 @@
-// Serve o vídeo de demonstração como um arquivo .mp4 de verdade (URL real,
+// v2: serve o video mudo (leve) como demo.mp4 de verdade (URL real,
 // same-origin, com suporte a Range/206), que é o que o Safari/iOS exige
-// para autoplay mudo. Os bytes vêm do base64 em demo-video.js porque o
+// para autoplay mudo. Os bytes vêm do base64 em demo-mudo.js porque o
 // push para o GitHub só aceita arquivos de texto (UTF-8).
-var window = self; // demo-video.js grava em window.__DEMO_VIDEO__
-importScripts("demo-video.js?v=20261212b");
+var window = self; // demo-mudo.js grava em window.__DEMO_MUDO__
+importScripts("demo-mudo.js?v=20261212c");
 
 var bytesPromise = null;
 function videoBytes() {
   if (!bytesPromise) {
     bytesPromise = Promise.resolve().then(function () {
-      var b64 = String(self.__DEMO_VIDEO__ || "").split(",")[1] || "";
+      var b64 = String(self.__DEMO_MUDO__ || "").split(",")[1] || "";
       var bin = atob(b64);
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
