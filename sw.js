@@ -13,3 +13,5 @@ self.addEventListener("activate", function (event) {
 });
 
 // deploy 2026-12-13
+
+// deploy v3 destaque
