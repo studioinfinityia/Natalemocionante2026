@@ -11,3 +11,5 @@ self.addEventListener("activate", function (event) {
     ]).then(function () { return self.clients.claim(); })
   );
 });
+
+// deploy 2026-12-13
